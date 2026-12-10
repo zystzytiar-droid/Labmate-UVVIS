@@ -97,8 +97,27 @@ def hapus_riwayat():
 
 # ---------------------------------------------------------------- Tampilan
 st.set_page_config(page_title="LabMate UV-Vis", page_icon="🧪", layout="wide")
-st.title("🧪 LabMate UV-Vis")
-st.caption("Pengenceran, kurva kalibrasi, dan kadar sampel. Gunakan titik untuk angka desimal.")
+GAYA = """
+<style>
+.kepala {
+  background: linear-gradient(rgba(0,0,0,.28), rgba(0,0,0,.28)),
+    linear-gradient(90deg, #4B0082, #3F3FD8, #0A7FC2, #12946B, #B8A000, #D96A00, #C4122F);
+  border-radius: 16px; padding: 28px 24px; margin-bottom: 18px;
+}
+.kepala .judul { color: #fff; font-size: 2.2rem; font-weight: 800; line-height: 1.2;
+  text-shadow: 0 2px 6px rgba(0,0,0,.45); }
+.kepala .sub { color: #fff; margin-top: 6px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.stButton button, .stDownloadButton button { border-radius: 999px; }
+[data-testid="stMetric"] { background: #F3EEFC; border-left: 5px solid #5B2BB5;
+  border-radius: 10px; padding: 10px 14px; }
+[data-testid="stMetric"] * { color: #1F1F2E; }
+</style>
+<div class="kepala">
+<div class="judul">🧪 LabMate UV-Vis</div>
+<div class="sub">Pengenceran, kurva kalibrasi, dan kadar sampel. Gunakan titik untuk angka desimal.</div>
+</div>
+"""
+st.markdown(GAYA, unsafe_allow_html=True)
 
 satuan = st.sidebar.selectbox("Satuan konsentrasi", ["ppm", "mg/L", "µg/mL", "mM", "M"])
 analis = st.sidebar.text_input("Nama analis")
@@ -215,9 +234,10 @@ with tab3:
                 sumbu_x = alt.X("Konsentrasi:Q", title=f"Konsentrasi ({satuan})")
                 sumbu_y = alt.Y("Rata-rata:Q", title="Absorbansi")
                 grafik = (alt.Chart(titik).mark_circle(size=90)
-                          .encode(x=sumbu_x, y=sumbu_y, color="Status:N",
+                          .encode(x=sumbu_x, y=sumbu_y, color=alt.Color("Status:N", scale=alt.Scale(
+                                      domain=["Dipakai", "Tidak dipakai"], range=["#5B2BB5", "#9AA0A6"])),
                                   tooltip=["Konsentrasi", "Rata-rata", "Status"])
-                          + alt.Chart(garis).mark_line().encode(x=sumbu_x, y=sumbu_y))
+                          + alt.Chart(garis).mark_line(color="#C4122F").encode(x=sumbu_x, y=sumbu_y))
                 st.altair_chart(grafik)
 
 # ---------- 4. Sampel
