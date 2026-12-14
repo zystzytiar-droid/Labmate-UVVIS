@@ -1,4 +1,5 @@
 streamlit>=1.40
-pandas
-numpy
-altair
+pandas>=2.0
+numpy>=1.26
+altair>=5.0
+openpyxl>=3.1
